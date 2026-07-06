@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn audit_evolution(Array[Schema]) -> EvolutionAudit
+
 pub fn diff(Schema, Schema) -> DiffReport
 
 // Errors
@@ -30,6 +32,23 @@ pub fn DiffReport::full_compatible(Self) -> Bool
 pub fn DiffReport::migration_steps(Self) -> Array[String]
 pub fn DiffReport::to_json(Self) -> String
 
+pub(all) struct EvolutionAudit {
+  valid : Bool
+  issues : Array[SchemaIssue]
+  transitions : Array[EvolutionTransition]
+  backward_safe : Bool
+  forward_safe : Bool
+  breaking_transitions : Int
+  migration_steps : Array[String]
+} derive(@debug.Debug)
+pub fn EvolutionAudit::to_json(Self) -> String
+
+pub(all) struct EvolutionTransition {
+  from_version : Int
+  to_version : Int
+  report : DiffReport
+} derive(@debug.Debug)
+
 pub(all) struct FieldSpec {
   name : String
   kind : ValueType
@@ -49,6 +68,7 @@ pub(all) struct Schema {
   fields : Array[FieldSpec]
 } derive(@debug.Debug)
 pub fn Schema::new(String, Int, Array[FieldSpec]) -> Self
+pub fn Schema::validate(Self) -> Array[SchemaIssue]
 
 pub(all) struct SchemaChange {
   field : String
@@ -57,6 +77,11 @@ pub(all) struct SchemaChange {
   breaking_forward : Bool
   reason : String
 } derive(@debug.Debug)
+
+pub(all) struct SchemaIssue {
+  field : String
+  message : String
+} derive(Eq, @debug.Debug)
 
 pub(all) enum ValueType {
   Text
