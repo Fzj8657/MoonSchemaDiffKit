@@ -1,10 +1,10 @@
 # 功能证据
 
-- `diff`：识别 Added、Removed、TypeChanged、RequiredChanged。
-- `DiffReport`：分别报告 backward、forward 与 full compatibility。
-- `RenameHint`：同类型、同必填性的删除/新增字段形成 80 分候选。
-- `migration_steps`：输出回填、停止读取、值转换和重命名建议。
-- 8 项测试覆盖四类变化、两个兼容方向、重命名提示和空差异。
+- `diff` 识别 Added、Removed、TypeChanged、RequiredChanged。
+- `DiffReport` 分别报告 backward、forward 与 full compatibility。
+- `Schema::validate` 拒绝空名称、负版本与重复字段。
+- `audit_evolution` 验证有序版本链、统计破坏迁移并输出版本化步骤。
+- 15 项测试覆盖单次差异、无效输入、安全版本链和破坏版本链。
 - `cmd/bench` 构造 5,000 字段 Schema，稳定产生 6 项变化。
 
 ```bash
