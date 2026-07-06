@@ -17,4 +17,5 @@ fn main {
   for step in report.migration_steps() {
     println(step)
   }
+  println(@schema.audit_evolution([old, next]).to_json())
 }
