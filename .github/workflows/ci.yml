@@ -1,0 +1,23 @@
+name: MoonSchemaDiffKit CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  moonbit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [native, js, wasm, wasm-gc]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hustcer/setup-moonbit@v1
+      - run: moon fmt --check
+      - run: moon check --target ${{ matrix.target }}
+      - run: moon test --target ${{ matrix.target }}
+      - if: matrix.target == 'native'
+        run: |
+          moon run cmd/main --target js
+          moon run cmd/bench --target js
+          moon info
+          git diff --exit-code
