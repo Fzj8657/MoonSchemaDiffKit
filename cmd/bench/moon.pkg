@@ -1,0 +1,7 @@
+import {
+  "Fzj8657/moonschemadiffkit" @schema,
+}
+
+options(
+  "is-main": true,
+)
