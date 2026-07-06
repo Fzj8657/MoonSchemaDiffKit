@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Fzj8657/moonschemadiffkit"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn diff(Schema, Schema) -> DiffReport
+
+// Errors
+
+// Types and methods
+pub(all) enum ChangeKind {
+  Added
+  Removed
+  TypeChanged
+  RequiredChanged
+} derive(Eq, @debug.Debug)
+
+pub(all) struct DiffReport {
+  from_version : Int
+  to_version : Int
+  changes : Array[SchemaChange]
+  rename_hints : Array[RenameHint]
+  backward_compatible : Bool
+  forward_compatible : Bool
+} derive(@debug.Debug)
+pub fn DiffReport::full_compatible(Self) -> Bool
+pub fn DiffReport::migration_steps(Self) -> Array[String]
+pub fn DiffReport::to_json(Self) -> String
+
+pub(all) struct FieldSpec {
+  name : String
+  kind : ValueType
+  required : Bool
+} derive(Eq, @debug.Debug)
+pub fn FieldSpec::new(String, ValueType, Bool) -> Self
+
+pub(all) struct RenameHint {
+  removed_field : String
+  added_field : String
+  confidence : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Schema {
+  name : String
+  version : Int
+  fields : Array[FieldSpec]
+} derive(@debug.Debug)
+pub fn Schema::new(String, Int, Array[FieldSpec]) -> Self
+
+pub(all) struct SchemaChange {
+  field : String
+  kind : ChangeKind
+  breaking_backward : Bool
+  breaking_forward : Bool
+  reason : String
+} derive(@debug.Debug)
+
+pub(all) enum ValueType {
+  Text
+  Integer
+  Decimal
+  Boolean
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
+
